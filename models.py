@@ -4,6 +4,7 @@ from imblearn.over_sampling import SMOTE
 from imblearn.pipeline import Pipeline
 from sklearn.base import clone
 from sklearn.decomposition import PCA
+from sklearn.neighbors import KNeighborsClassifier
 from sklearn.preprocessing import StandardScaler
 from sklearn.svm import SVC
 
@@ -11,6 +12,7 @@ SEED = 42
 MODELS = {
     "svm": SVC(kernel="rbf", C=10, gamma=0.01, class_weight="balanced",
                probability=True, random_state=SEED),
+    "knn": KNeighborsClassifier(n_neighbors=7, weights="distance"),
 }
 
 
