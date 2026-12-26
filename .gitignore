@@ -4,5 +4,6 @@ __pycache__/
 .ipynb_checkpoints/
 data/
 artifacts/
+notebook_output/
 *.joblib
 *.npz
