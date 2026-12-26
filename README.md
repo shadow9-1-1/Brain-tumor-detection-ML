@@ -4,6 +4,25 @@ This project compares **SVM, KNN and logistic regression** on four MRI image lab
 from [Alqaraleh et al., Scientific Reports (2026)](https://doi.org/10.1038/s41598-025-33215-z).
 The classes are glioma, meningioma, no tumor and pituitary tumor.
 
+## Run the entire project in one notebook
+
+Open [Brain_Tumor_Detection.ipynb](Brain_Tumor_Detection.ipynb) in Jupyter or VS Code,
+select a Python 3.11–3.13 kernel and choose **Run All**. The notebook contains the
+full implementation and can run without the other repository files. It checks the
+Python packages, downloads the public archive and writes all outputs to
+`notebook_output/`. A first run requires internet access. To use your own image,
+change `IMAGE_PATH` in section 9 and rerun that cell.
+
+To launch Jupyter from a new environment in PowerShell, run
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python -m pip install notebook
+.\.venv\Scripts\python -m notebook Brain_Tumor_Detection.ipynb
+```
+
+## Findings
+
 **SVM classified 944 of 990 held-out images correctly (95.35%).** Its most common
 mistake was predicting meningioma for glioma, accounting for 19 of its 46 errors.
 KNN made 94 errors and logistic regression made 214. Each model saw the same images.
@@ -42,7 +61,7 @@ The ranking matches Table 5. Logistic regression shows the largest gap, about 13
 percentage points. The paper does not provide the exact image splits, hospital data
 or every feature definition, so the scores are not directly comparable.
 
-## Reproduce the experiment
+## Run the individual Python scripts
 
 Run from the repository root with Python 3.13. These commands use PowerShell.
 
